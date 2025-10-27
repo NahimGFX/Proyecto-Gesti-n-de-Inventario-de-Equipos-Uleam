@@ -1,0 +1,88 @@
+body {
+  background-color: rgb(238, 238, 238);
+  font-family: Arial, Helvetica, sans-serif;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0 0 1.5rem;
+  color: #ec3237;
+  text-align: center;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 .5rem 1rem rgb(0 0 0 / .15);
+  padding: 3rem 2rem;
+  width: 320px;
+}
+
+input {
+  border: 1px solid #242c37;
+  border-radius: 10px;
+  padding: 0.8rem;
+  width: 100%;
+  margin: 1rem;
+  font-size: 1rem;
+  outline: none;
+}
+
+input::placeholder {
+  color: #999;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.campo {
+  width: 75%;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.campo:focus {
+  transition: 0.3s;
+  border-color: #ec3237;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.boton {
+  display: flex;
+  justify-content: center;
+  width: 50%;
+  padding: 1rem;
+  border-radius: 10px;
+  border: none;
+  background-color: #424242;
+  color: white;
+  font-size: 1rem;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  margin: 0 auto;
+}
+
+.boton:hover {
+  transition: 0.25s;
+  cursor: pointer;
+  background-color: #ec3237;
+}
+
+img {
+  margin: auto;
+  width: 70%;
+  display: flex;
+  padding-bottom: 1.5rem;
+}
+
+a {
+  text-decoration: none;
+}

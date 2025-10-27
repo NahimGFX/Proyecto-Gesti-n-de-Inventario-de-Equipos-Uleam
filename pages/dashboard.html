@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Inventario - ULEAM</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <header>
+    <img src="../imgs/UleamLogoBlanco.png" alt="Logo ULEAM" class="logo" />
+    <h1>Gestión de Inventario de Equipos ULEAM</h1>
+    <button id="btnCerrarSesion" class="btn-cerrar">Cerrar Sesión</button>
+  </header>
+
+  <section class="kpiCards">
+    <div class="azul">
+      <h2>Total equipos</h2>
+      <p class="kpi-total">1</p>
+    </div>
+    <div class="verde">
+      <h2>Operativos</h2>
+      <p class="kpi-operativos">1</p>
+    </div>
+    <div class="amarillo">
+      <h2>En mantenimiento</h2>
+      <p class="kpi-mantenimiento">0</p>
+    </div>
+    <div class="rojo">
+      <h2>Dañados</h2>
+      <p class="kpi-danados">0</p>
+    </div>
+  </section>
+
+  <section class="barra-control">
+    <input type="text" id="buscarInput" placeholder="Buscar equipo..." />
+    <select id="filtroEstado">
+      <option value="">Todos</option>
+      <option value="Operativo">Operativo</option>
+      <option value="En mantenimiento">En mantenimiento</option>
+      <option value="Dañado">Dañado</option>
+    </select>
+    <button id="btnAgregar" class="btn-agregar">+ Añadir equipo</button>
+  </section>
+
+  <section class="tabla">
+    <table>
+      <thead>
+        <tr>
+          <th>CÓDIGO</th>
+          <th>TIPO</th>
+          <th>MARCA/MODELO</th>
+          <th>SERIAL</th>
+          <th>UBICACIÓN</th>
+          <th>ENCARGADO</th>
+          <th>ESTADO</th>
+          <th>ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody id="tablaCuerpo">
+        <tr>
+          <td>EQ-001</td>
+          <td>Computador</td>
+          <td>HP EliteDesk</td>
+          <td>SN-12345</td>
+          <td>Laboratorio 1</td>
+          <td>Juan Pérez</td>
+          <td><span class="estado operativo">Operativo</span></td>
+          <td>
+            <button class="editar">Editar</button>
+            <button class="operativo">Operativo</button>
+            <button class="mantenimiento">Mantenimiento</button>
+            <button class="baja">Baja</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- === MODAL AGREGAR EQUIPO === -->
+  <div id="modalAgregar" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar">&times;</span>
+      <h2>Agregar nuevo equipo</h2>
+      <form id="formAgregar">
+        <label>Código:</label>
+        <input type="text" id="codigo" required />
+
+        <label>Tipo:</label>
+        <input type="text" id="tipo" required />
+
+        <label>Marca/Modelo:</label>
+        <input type="text" id="marca" required />
+
+        <label>Serial:</label>
+        <input type="text" id="serial" required />
+
+        <label>Ubicación:</label>
+        <input type="text" id="ubicacion" required />
+
+        <label>Autor:</label>
+        <input type="text" id="autor" required />
+
+        <label>Estado:</label>
+        <select id="estado" required>
+          <option value="Operativo">Operativo</option>
+          <option value="En mantenimiento">En mantenimiento</option>
+          <option value="Dañado">Dañado</option>
+        </select>
+
+        <button type="submit" class="btn-guardar">Guardar equipo</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- === MODAL EDITAR EQUIPO === -->
+  <div id="modalEditar" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar-editar">&times;</span>
+      <h2>Editar equipo</h2>
+      <form id="formEditar">
+        <label>Código:</label>
+        <input type="text" id="editarCodigo" required />
+
+        <label>Tipo:</label>
+        <input type="text" id="editarTipo" required />
+
+        <label>Marca/Modelo:</label>
+        <input type="text" id="editarMarca" required />
+
+        <label>Serial:</label>
+        <input type="text" id="editarSerial" required />
+
+        <label>Ubicación:</label>
+        <input type="text" id="editarUbicacion" required />
+
+        <label>Encargado:</label>
+        <input type="text" id="editarAutor" required />
+
+        <button type="submit" class="btn-guardar">Guardar cambios</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
